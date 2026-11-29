@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% from "_macros.html" import risco, situacao, hora %}
+{% block titulo %}Histórico{% endblock %}
+{% block conteudo %}
+<h1>Histórico e consultas</h1>
+
+<section class="form-box">
+  <h2>Busca por ID</h2>
+  <form method="get" class="linha">
+    <label>Tipo
+      <select name="tipo">
+        <option value="paciente" {% if tipo == 'paciente' %}selected{% endif %}>Atendimento / paciente</option>
+        <option value="medico" {% if tipo == 'medico' %}selected{% endif %}>Médico</option>
+      </select></label>
+    <label>ID <input name="id" value="{{ busca }}" inputmode="numeric" required></label>
+    <button class="btn">Buscar</button>
+  </form>
+  <p class="dica">Busca na Árvore Rubro-Negra indexada por ID — O(log n).</p>
+  {% if encontrado %}
+    {% if tipo == 'paciente' %}
+      <p>Encontrado: <a href="{{ url_for('paciente', pid=encontrado.id) }}">#{{ encontrado.id }} {{ encontrado.nome }}</a>
+         — {{ risco(encontrado) }} {{ situacao(encontrado.situacao) }}</p>
+    {% else %}
+      <p>Encontrado: <a href="{{ url_for('medico', mid=encontrado.id) }}">#{{ encontrado.id }} {{ encontrado.nome }}</a>
+         — {{ situacao(encontrado.situacao) }}, {{ encontrado.concluidas }} concluída(s)</p>
+    {% endif %}
+  {% endif %}
+</section>
+
+<div class="grade2">
+<section>
+  <h2>Quantidade de atendimentos por médico</h2>
+  <table>
+    <tr><th>Médico</th><th>Concluídas</th><th>Situação</th></tr>
+    {% for m in medicos %}
+    <tr><td><a href="{{ url_for('medico', mid=m.id) }}">#{{ m.id }} {{ m.nome }}</a></td><td>{{ m.concluidas }}</td><td>{{ situacao(m.situacao) }}</td></tr>
+    {% else %}<tr><td colspan="3" class="vazio">Nenhum médico.</td></tr>{% endfor %}
+  </table>
+
+  <h2>Atendimentos concluídos</h2>
+  <table>
+    <tr><th>ID</th><th>Paciente</th><th>Médico</th><th>Início</th><th>Fim</th></tr>
+    {% for p in concluidos %}
+    <tr><td><a href="{{ url_for('paciente', pid=p.id) }}">#{{ p.id }}</a></td><td>{{ p.nome }}</td>
+        <td><a href="{{ url_for('medico', mid=p.medico_id) }}">{{ nome_medico(p.medico_id) }}</a></td>
+        <td>{{ hora(p.inicio) }}</td><td>{{ hora(p.fim) }}</td></tr>
+    {% else %}<tr><td colspan="5" class="vazio">Nenhum atendimento concluído.</td></tr>{% endfor %}
+  </table>
+</section>
+<section>
+  <h2>Todos os atendimentos por chegada</h2>
+  <table>
+    <tr><th>Chegada</th><th>ID</th><th>Paciente</th><th>Risco</th><th>Situação</th></tr>
+    {% for p in por_chegada %}
+    <tr><td>{{ hora(p.chegada) }}</td><td><a href="{{ url_for('paciente', pid=p.id) }}">#{{ p.id }}</a></td>
+        <td>{{ p.nome }}</td><td>{{ risco(p) }}</td><td>{{ situacao(p.situacao) }}</td></tr>
+    {% else %}<tr><td colspan="5" class="vazio">Nenhum atendimento.</td></tr>{% endfor %}
+  </table>
+</section>
+</div>
+{% endblock %}

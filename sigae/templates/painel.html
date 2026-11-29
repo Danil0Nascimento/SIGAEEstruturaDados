@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+{% from "_macros.html" import risco, situacao, hora %}
+{% block titulo %}Painel{% endblock %}
+{% block conteudo %}
+<h1>Painel inicial</h1>
+
+<section class="cards">
+  {% for s, n in resumo.pacientes.items() %}
+  <div class="card"><div class="num">{{ n }}</div><div>{{ situacao(s) }}</div></div>
+  {% endfor %}
+  <div class="card"><div class="num">{{ resumo.medicos['Disponível'] }}</div><div>Médicos disponíveis</div></div>
+  <div class="card"><div class="num">{{ resumo.medicos['Em atendimento'] }}</div><div>Médicos ocupados</div></div>
+  <div class="card"><div class="num">{{ resumo.medicos['Indisponível'] }}</div><div>Médicos indisponíveis</div></div>
+</section>
+
+<section class="acao-principal">
+  <form method="post" action="{{ url_for('chamar') }}">
+    <button class="btn grande" {% if not fila %}disabled{% endif %}>Chamar próximo paciente</button>
+  </form>
+  <p class="dica">
+    {% if fila and proximos_medicos %}
+      Próxima chamada: <strong>#{{ fila[0].id }} {{ fila[0].nome }}</strong> ({{ fila[0].risco_nome }})
+      → <strong>{{ proximos_medicos[0].nome }}</strong> ({{ proximos_medicos[0].concluidas }} concluída(s)).
+    {% elif fila %}
+      Há pacientes aguardando, mas <strong>nenhum médico disponível</strong> — a chamada não remove ninguém da fila.
+    {% else %}
+      Nenhum paciente aguardando.
+    {% endif %}
+  </p>
+</section>
+
+<div class="grade2">
+<section>
+  <h2>Fila de espera (ordem efetiva de chamada)</h2>
+  <p class="dica">Heap de mínimo: risco → menor horário de chegada → menor ID.</p>
+  <table>
+    <tr><th>#</th><th>ID</th><th>Paciente</th><th>Risco</th><th>Chegada</th></tr>
+    {% for p in fila %}
+    <tr><td>{{ loop.index }}º</td><td><a href="{{ url_for('paciente', pid=p.id) }}">#{{ p.id }}</a></td>
+        <td>{{ p.nome }}</td><td>{{ risco(p) }}</td><td>{{ hora(p.chegada) }}</td></tr>
+    {% else %}<tr><td colspan="5" class="vazio">Fila vazia.</td></tr>{% endfor %}
+  </table>
+</section>
+
+<section>
+  <h2>Atendimentos em andamento</h2>
+  <table>
+    <tr><th>ID</th><th>Paciente</th><th>Médico</th><th>Início</th><th>Ações</th></tr>
+    {% for p in ativos %}
+    <tr><td><a href="{{ url_for('paciente', pid=p.id) }}">#{{ p.id }}</a></td>
+        <td>{{ p.nome }}<br>{{ risco(p) }}</td>
+        <td><a href="{{ url_for('medico', mid=p.medico_id) }}">{{ nome_medico(p.medico_id) }}</a></td>
+        <td>{{ hora(p.inicio) }}</td>
+        <td class="acoes">
+          <form method="post" action="{{ url_for('concluir', pid=p.id) }}"
+                onsubmit="return confirm('Concluir a consulta #{{ p.id }}? O contador do médico será incrementado.')">
+            <button class="btn ok">Concluir</button></form>
+          <form method="post" action="{{ url_for('desfazer', pid=p.id) }}"
+                onsubmit="return confirm('Desfazer a chamada? O paciente #{{ p.id }} volta à fila na mesma posição.')">
+            <button class="btn">Desfazer</button></form>
+          <form method="post" action="{{ url_for('cancelar', pid=p.id) }}"
+                onsubmit="return confirm('Cancelar o atendimento #{{ p.id }}? Esta ação não pode ser revertida.')">
+            <button class="btn perigo">Cancelar</button></form>
+        </td></tr>
+    {% else %}<tr><td colspan="5" class="vazio">Nenhum atendimento em andamento.</td></tr>{% endfor %}
+  </table>
+
+  <h2>Médicos</h2>
+  <table>
+    <tr><th>ID</th><th>Nome</th><th>Situação</th><th>Concluídas</th><th>Paciente</th></tr>
+    {% for m in medicos %}
+    <tr><td><a href="{{ url_for('medico', mid=m.id) }}">#{{ m.id }}</a></td><td>{{ m.nome }}</td>
+        <td>{{ situacao(m.situacao) }}</td><td>{{ m.concluidas }}</td>
+        <td>{% if m.paciente_atual %}<a href="{{ url_for('paciente', pid=m.paciente_atual) }}">#{{ m.paciente_atual }}</a>{% else %}—{% endif %}</td></tr>
+    {% else %}<tr><td colspan="5" class="vazio">Nenhum médico cadastrado.</td></tr>{% endfor %}
+  </table>
+</section>
+</div>
+
+<section>
+  <h2>Últimas operações</h2>
+  <ul class="log">{% for t, txt in log %}<li><span>{{ hora(t) }}</span> {{ txt }}</li>{% else %}<li class="vazio">Sem operações.</li>{% endfor %}</ul>
+</section>
+
+<section class="admin">
+  <form method="post" action="{{ url_for('demo') }}"
+        onsubmit="return confirm('Substituir TODOS os dados atuais pelos dados de demonstração?')">
+    <button class="btn">Carregar dados de demonstração</button></form>
+  <form method="post" action="{{ url_for('limpar') }}"
+        onsubmit="return confirm('Apagar TODOS os pacientes, médicos e histórico? Não há como desfazer.')">
+    <button class="btn perigo">Limpar todos os dados</button></form>
+</section>
+{% endblock %}

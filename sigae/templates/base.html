@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block titulo %}SIGAE WEB{% endblock %} · SIGAE</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="topo">
+  <div class="marca"><strong>SIGAE</strong> <span>WEB</span></div>
+  <nav>
+    {% set ep = request.endpoint %}
+    <a href="{{ url_for('painel') }}" class="{{ 'ativo' if ep == 'painel' }}">Painel</a>
+    <a href="{{ url_for('pacientes') }}" class="{{ 'ativo' if ep in ('pacientes','paciente') }}">Pacientes &amp; Triagem</a>
+    <a href="{{ url_for('medicos') }}" class="{{ 'ativo' if ep in ('medicos','medico') }}">Médicos</a>
+    <a href="{{ url_for('historico') }}" class="{{ 'ativo' if ep == 'historico' }}">Histórico</a>
+    <a href="{{ url_for('estruturas') }}" class="{{ 'ativo' if ep == 'estruturas' }}">Estruturas</a>
+  </nav>
+</header>
+<main>
+  {% with msgs = get_flashed_messages(with_categories=true) %}
+    {% for cat, m in msgs %}<div class="msg {{ cat }}">{{ m }}</div>{% endfor %}
+  {% endwith %}
+  {% block conteudo %}{% endblock %}
+</main>
+<footer>SIGAE WEB · simulação exclusivamente acadêmica, sem finalidade assistencial · dados fictícios</footer>
+</body>
+</html>

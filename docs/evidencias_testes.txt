@@ -1,0 +1,68 @@
+SIGAE WEB - Evidencias de testes executaveis
+Gerado em: 2026-11-28 20:07
+Python: Python 3.13.14
+
+===== python -m pytest -v -s =====
+============================= test session starts =============================
+platform win32 -- Python 3.13.14, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\danie\Documents\TrabDanilo\.venv\Scripts\python.exe
+rootdir: C:\Users\danie\Documents\TrabDanilo
+collecting ... collected 28 items
+
+tests/test_caso_adverso.py::test_ids_sequenciais_bst_vs_rn_vs_avl 
+[caso adverso] n=5000  altura BST=4999  RN=21  AVL=12  rotações RN=4978  AVL=4987
+PASSED
+tests/test_caso_adverso.py::test_muitas_chegadas_no_mesmo_horario PASSED
+tests/test_caso_adverso.py::test_muitas_reclassificacoes PASSED
+tests/test_estruturas.py::test_rn_insercao_busca_e_propriedades PASSED
+tests/test_estruturas.py::test_rn_chave_repetida_nao_duplica PASSED
+tests/test_estruturas.py::test_rn_casos_da_aula PASSED
+tests/test_estruturas.py::test_avl_rotacoes_ll_rr_lr_rl PASSED
+tests/test_estruturas.py::test_avl_insercao_remocao_aleatoria PASSED
+tests/test_estruturas.py::test_avl_chave_composta_ordem_cronologica PASSED
+tests/test_estruturas.py::test_heap_extrai_em_ordem PASSED
+tests/test_estruturas.py::test_heap_remocao_e_atualizacao_arbitrarias PASSED
+tests/test_estruturas.py::test_heap_nao_aceita_duplicado PASSED
+tests/test_estruturas.py::test_bst_degenera_com_chaves_ordenadas PASSED
+tests/test_regras.py::test_ordem_de_chamada_com_chegadas_fora_de_ordem PASSED
+tests/test_regras.py::test_desempate_de_medicos PASSED
+tests/test_regras.py::test_desempate_final_por_menor_id PASSED
+tests/test_regras.py::test_chamadas_simultaneas_e_distribuicao_de_carga PASSED
+tests/test_regras.py::test_nao_pode_ficar_indisponivel_em_atendimento PASSED
+tests/test_regras.py::test_sem_medico_nao_remove_paciente PASSED
+tests/test_regras.py::test_contador_so_incrementa_na_conclusao PASSED
+tests/test_regras.py::test_desfazer_restaura_fila_e_medico PASSED
+tests/test_regras.py::test_reclassificacao_cancelamento_e_busca PASSED
+tests/test_regras.py::test_operacoes_invalidas_nao_alteram_dados PASSED
+tests/test_regras.py::test_persistencia_reconstroi_estruturas PASSED
+tests/test_web.py::test_paginas_respondem PASSED
+tests/test_web.py::test_fluxo_completo_pela_web PASSED
+tests/test_web.py::test_mensagens_de_validacao PASSED
+tests/test_web.py::test_persistencia_entre_reinicios PASSED
+
+============================= 28 passed in 1.33s ==============================
+
+===== python scripts/caso_adverso.py =====
+
+=== 1000 IDs SEQUENCIAIS (1..1000) — limite teórico log2(n) = 10.0
+  BST comum    altura=   999   passos p/ buscar id 1000:   1000   inserção total:     31.5 ms
+  Rubro-Negra  altura=    16   passos p/ buscar id 1000:     17   inserção total:      1.3 ms
+  AVL          altura=     9   passos p/ buscar id 1000:     10   inserção total:      3.7 ms
+--- 1000 IDs ALEATÓRIOS
+  BST comum    altura=    21   passos p/ buscar id 5764:     18   inserção total:      0.9 ms
+  Rubro-Negra  altura=    11   passos p/ buscar id 5764:     11   inserção total:      0.9 ms
+  AVL          altura=    11   passos p/ buscar id 5764:     12   inserção total:      3.6 ms
+
+=== 10000 IDs SEQUENCIAIS (1..10000) — limite teórico log2(n) = 13.3
+  BST comum    altura=  9999   passos p/ buscar id 10000:  10000   inserção total:   3168.6 ms
+  Rubro-Negra  altura=    23   passos p/ buscar id 10000:     24   inserção total:     17.2 ms
+  AVL          altura=    13   passos p/ buscar id 10000:     14   inserção total:     46.9 ms
+--- 10000 IDs ALEATÓRIOS
+  BST comum    altura=    29   passos p/ buscar id 65722:     17   inserção total:     13.8 ms
+  Rubro-Negra  altura=    16   passos p/ buscar id 65722:     13   inserção total:     11.6 ms
+  AVL          altura=    15   passos p/ buscar id 65722:     16   inserção total:     47.5 ms
+
+=== Heap indexado: 2.000 pacientes, 20.000 reclassificações
+  15944 reclassificações em 133 ms; trocas médias por operação: 1.40 (log2 n = 11.0); fila sem duplicados: True
+
+=== 2.000 chegadas no MESMO horário (colisão de chave)
+  registros na AVL: 2000 (nenhum sobrescrito); altura AVL = 10; ordem por ID preservada: True

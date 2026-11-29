@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% from "_macros.html" import risco, situacao, hora %}
+{% block titulo %}Médico #{{ m.id }}{% endblock %}
+{% block conteudo %}
+<h1>Médico #{{ m.id }} — {{ m.nome }}</h1>
+<div class="grade2">
+<section class="form-box">
+  <table class="ficha">
+    <tr><th>Registro</th><td>{{ m.registro }}</td></tr>
+    <tr><th>Situação</th><td>{{ situacao(m.situacao) }}</td></tr>
+    <tr><th>Consultas concluídas</th><td>{{ m.concluidas }}</td></tr>
+    <tr><th>Última atribuição</th><td>{% if m.ultima_ordem %}{{ hora(m.ultima_atribuicao) }} (ordem {{ m.ultima_ordem }}){% else %}nunca{% endif %}</td></tr>
+    <tr><th>Paciente atual</th><td>{% if m.paciente_atual %}<a href="{{ url_for('paciente', pid=m.paciente_atual) }}">#{{ m.paciente_atual }}</a>{% else %}—{% endif %}</td></tr>
+  </table>
+  {% if m.situacao != 'Em atendimento' %}
+  <form method="post" action="{{ url_for('disponibilidade', mid=m.id) }}">
+    {% if m.situacao == DISPONIVEL %}
+      <input type="hidden" name="situacao" value="{{ INDISPONIVEL }}"><button class="btn">Tornar indisponível</button>
+    {% else %}
+      <input type="hidden" name="situacao" value="{{ DISPONIVEL }}"><button class="btn ok">Tornar disponível</button>
+    {% endif %}
+  </form>
+  {% endif %}
+</section>
+<section>
+  <h2>Atendimentos vinculados</h2>
+  <table>
+    <tr><th>ID</th><th>Paciente</th><th>Risco</th><th>Situação</th><th>Início</th><th>Fim</th></tr>
+    {% for p in consultas %}
+    <tr><td><a href="{{ url_for('paciente', pid=p.id) }}">#{{ p.id }}</a></td><td>{{ p.nome }}</td><td>{{ risco(p) }}</td>
+        <td>{{ situacao(p.situacao) }}</td><td>{{ hora(p.inicio) }}</td><td>{{ hora(p.fim) }}</td></tr>
+    {% else %}<tr><td colspan="6" class="vazio">Nenhum atendimento.</td></tr>{% endfor %}
+  </table>
+  <p class="dica">Atendimentos desfeitos não aparecem aqui (o vínculo foi removido); cancelados aparecem, mas não contam como concluídos.</p>
+</section>
+</div>
+{% endblock %}

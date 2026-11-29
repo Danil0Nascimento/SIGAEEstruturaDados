@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% from "_macros.html" import risco, situacao, hora %}
+{% block titulo %}Atendimento #{{ p.id }}{% endblock %}
+{% block conteudo %}
+<h1>Atendimento #{{ p.id }} — {{ p.nome }}</h1>
+<div class="grade2">
+<section class="form-box">
+  <table class="ficha">
+    <tr><th>Risco</th><td>{{ risco(p) }}</td></tr>
+    <tr><th>Situação</th><td>{{ situacao(p.situacao) }}</td></tr>
+    <tr><th>Chegada</th><td>{{ hora(p.chegada) }}</td></tr>
+    {% if posicao %}<tr><th>Posição na fila</th><td>{{ posicao }}º</td></tr>{% endif %}
+    <tr><th>Médico</th><td>{% if medico %}<a href="{{ url_for('medico', mid=medico.id) }}">#{{ medico.id }} {{ medico.nome }}</a>{% else %}—{% endif %}</td></tr>
+    <tr><th>Início</th><td>{{ hora(p.inicio) }}</td></tr>
+    <tr><th>Fim</th><td>{{ hora(p.fim) }}</td></tr>
+  </table>
+
+  {% if p.situacao == 'Aguardando' %}
+  <h3>Reclassificar</h3>
+  <form method="post" action="{{ url_for('reclassificar', pid=p.id) }}" class="inline">
+    <select name="risco">{% for n, nome in RISCOS.items() %}<option value="{{ n }}" {% if n == p.risco %}selected{% endif %}>{{ n }} — {{ nome }}</option>{% endfor %}</select>
+    <button class="btn">Salvar</button>
+  </form>
+  <h3>Corrigir horário de chegada</h3>
+  <form method="post" action="{{ url_for('corrigir_chegada', pid=p.id) }}" class="inline"
+        onsubmit="return confirm('Alterar o horário de chegada muda a ordem de desempate. Confirmar?')">
+    <input type="datetime-local" step="1" name="chegada" value="{{ p.chegada }}" required>
+    <button class="btn">Salvar</button>
+  </form>
+  {% endif %}
+
+  {% if p.situacao == 'Em atendimento' %}
+  <h3>Consulta em andamento</h3>
+  <div class="acoes">
+    <form method="post" action="{{ url_for('concluir', pid=p.id) }}" onsubmit="return confirm('Concluir a consulta?')"><button class="btn ok">Concluir</button></form>
+    <form method="post" action="{{ url_for('desfazer', pid=p.id) }}" onsubmit="return confirm('Desfazer a chamada?')"><button class="btn">Desfazer chamada</button></form>
+  </div>
+  {% endif %}
+
+  {% if p.situacao in ('Aguardando', 'Em atendimento') %}
+  <h3>Cancelar</h3>
+  <form method="post" action="{{ url_for('cancelar', pid=p.id) }}"
+        onsubmit="return confirm('Cancelar o atendimento #{{ p.id }}? Esta ação não pode ser revertida.')">
+    <button class="btn perigo">Cancelar atendimento</button></form>
+  {% endif %}
+</section>
+<section>
+  <h2>Histórico do atendimento</h2>
+  <ul class="log">{% for t, txt in p.eventos %}<li><span>{{ hora(t) }}</span> {{ txt }}</li>{% endfor %}</ul>
+</section>
+</div>
+{% endblock %}

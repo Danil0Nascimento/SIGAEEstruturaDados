@@ -1,0 +1,684 @@
+{
+  "versao": 1,
+  "prox_id_paciente": 15,
+  "prox_id_medico": 5,
+  "ordem_atribuicao": 17,
+  "pacientes": [
+    {
+      "id": 1,
+      "nome": "Paciente Alfa",
+      "risco": 3,
+      "chegada": "2026-11-28T08:20:00",
+      "situacao": "Concluído",
+      "medico_id": 3,
+      "inicio": "2026-11-28T20:11:52",
+      "fim": "2026-11-28T20:11:59",
+      "eventos": [
+        [
+          "2026-11-28T20:07:27",
+          "Triagem: Urgente (nível 3); chegada 2026-11-28T08:20:00"
+        ],
+        [
+          "2026-11-28T20:11:52",
+          "Chamado para o médico #3 (Dra. Carla Souza)"
+        ],
+        [
+          "2026-11-28T20:11:59",
+          "Consulta concluída pelo médico #3"
+        ]
+      ],
+      "med_ordem_ant": 6,
+      "med_atrib_ant": "2026-11-28T20:10:07"
+    },
+    {
+      "id": 2,
+      "nome": "Paciente Bravo",
+      "risco": 1,
+      "chegada": "2026-11-28T08:35:00",
+      "situacao": "Concluído",
+      "medico_id": 2,
+      "inicio": "2026-11-28T20:10:06",
+      "fim": "2026-11-28T20:11:46",
+      "eventos": [
+        [
+          "2026-11-28T20:07:27",
+          "Triagem: Emergência (nível 1); chegada 2026-11-28T08:35:00"
+        ],
+        [
+          "2026-11-28T20:07:27",
+          "Chamado para o médico #2 (Dr. Bruno Reis)"
+        ],
+        [
+          "2026-11-28T20:10:01",
+          "Chamada desfeita (médico #2); paciente voltou à fila"
+        ],
+        [
+          "2026-11-28T20:10:06",
+          "Chamado para o médico #2 (Dr. Bruno Reis)"
+        ],
+        [
+          "2026-11-28T20:11:46",
+          "Consulta concluída pelo médico #2"
+        ]
+      ],
+      "med_ordem_ant": 0,
+      "med_atrib_ant": null
+    },
+    {
+      "id": 3,
+      "nome": "Paciente Charlie",
+      "risco": 3,
+      "chegada": "2026-11-28T08:05:00",
+      "situacao": "Concluído",
+      "medico_id": 1,
+      "inicio": "2026-11-28T20:11:50",
+      "fim": "2026-11-28T20:11:57",
+      "eventos": [
+        [
+          "2026-11-28T20:07:27",
+          "Triagem: Urgente (nível 3); chegada 2026-11-28T08:05:00"
+        ],
+        [
+          "2026-11-28T20:11:50",
+          "Chamado para o médico #1 (Dra. Ana Lima)"
+        ],
+        [
+          "2026-11-28T20:11:57",
+          "Consulta concluída pelo médico #1"
+        ]
+      ],
+      "med_ordem_ant": 4,
+      "med_atrib_ant": "2026-11-28T20:10:05"
+    },
+    {
+      "id": 4,
+      "nome": "Paciente Delta",
+      "risco": 5,
+      "chegada": "2026-11-28T07:50:00",
+      "situacao": "Concluído",
+      "medico_id": 2,
+      "inicio": "2026-11-28T20:12:01",
+      "fim": "2026-11-28T20:12:02",
+      "eventos": [
+        [
+          "2026-11-28T20:07:27",
+          "Triagem: Não urgente (nível 5); chegada 2026-11-28T07:50:00"
+        ],
+        [
+          "2026-11-28T20:12:01",
+          "Chamado para o médico #2 (Dr. Bruno Reis)"
+        ],
+        [
+          "2026-11-28T20:12:02",
+          "Consulta concluída pelo médico #2"
+        ]
+      ],
+      "med_ordem_ant": 8,
+      "med_atrib_ant": "2026-11-28T20:11:51"
+    },
+    {
+      "id": 5,
+      "nome": "Paciente Eco",
+      "risco": 2,
+      "chegada": "2026-11-28T08:40:00",
+      "situacao": "Concluído",
+      "medico_id": 3,
+      "inicio": "2026-11-28T20:10:07",
+      "fim": "2026-11-28T20:11:47",
+      "eventos": [
+        [
+          "2026-11-28T20:07:27",
+          "Triagem: Muito urgente (nível 2); chegada 2026-11-28T08:40:00"
+        ],
+        [
+          "2026-11-28T20:08:13",
+          "Chamado para o médico #3 (Dra. Carla Souza)"
+        ],
+        [
+          "2026-11-28T20:10:03",
+          "Chamada desfeita (médico #3); paciente voltou à fila"
+        ],
+        [
+          "2026-11-28T20:10:07",
+          "Chamado para o médico #3 (Dra. Carla Souza)"
+        ],
+        [
+          "2026-11-28T20:11:47",
+          "Consulta concluída pelo médico #3"
+        ]
+      ],
+      "med_ordem_ant": 0,
+      "med_atrib_ant": null
+    },
+    {
+      "id": 6,
+      "nome": "Paciente Foxtrot",
+      "risco": 1,
+      "chegada": "2026-11-28T08:10:00",
+      "situacao": "Concluído",
+      "medico_id": 1,
+      "inicio": "2026-11-28T20:10:05",
+      "fim": "2026-11-28T20:11:44",
+      "eventos": [
+        [
+          "2026-11-28T20:07:27",
+          "Triagem: Emergência (nível 1); chegada 2026-11-28T08:10:00"
+        ],
+        [
+          "2026-11-28T20:07:27",
+          "Chamado para o médico #1 (Dra. Ana Lima)"
+        ],
+        [
+          "2026-11-28T20:09:59",
+          "Chamada desfeita (médico #1); paciente voltou à fila"
+        ],
+        [
+          "2026-11-28T20:10:05",
+          "Chamado para o médico #1 (Dra. Ana Lima)"
+        ],
+        [
+          "2026-11-28T20:11:44",
+          "Consulta concluída pelo médico #1"
+        ]
+      ],
+      "med_ordem_ant": 0,
+      "med_atrib_ant": null
+    },
+    {
+      "id": 7,
+      "nome": "Paciente Golf",
+      "risco": 3,
+      "chegada": "2026-11-28T08:05:00",
+      "situacao": "Concluído",
+      "medico_id": 2,
+      "inicio": "2026-11-28T20:11:51",
+      "fim": "2026-11-28T20:11:58",
+      "eventos": [
+        [
+          "2026-11-28T20:07:27",
+          "Triagem: Urgente (nível 3); chegada 2026-11-28T08:05:00"
+        ],
+        [
+          "2026-11-28T20:11:51",
+          "Chamado para o médico #2 (Dr. Bruno Reis)"
+        ],
+        [
+          "2026-11-28T20:11:58",
+          "Consulta concluída pelo médico #2"
+        ]
+      ],
+      "med_ordem_ant": 5,
+      "med_atrib_ant": "2026-11-28T20:10:06"
+    },
+    {
+      "id": 8,
+      "nome": "Paciente Hotel",
+      "risco": 4,
+      "chegada": "2026-11-28T08:00:00",
+      "situacao": "Concluído",
+      "medico_id": 1,
+      "inicio": "2026-11-28T20:12:00",
+      "fim": "2026-11-28T20:12:04",
+      "eventos": [
+        [
+          "2026-11-28T20:07:27",
+          "Triagem: Pouco urgente (nível 4); chegada 2026-11-28T08:00:00"
+        ],
+        [
+          "2026-11-28T20:12:00",
+          "Chamado para o médico #1 (Dra. Ana Lima)"
+        ],
+        [
+          "2026-11-28T20:12:04",
+          "Consulta concluída pelo médico #1"
+        ]
+      ],
+      "med_ordem_ant": 7,
+      "med_atrib_ant": "2026-11-28T20:11:50"
+    },
+    {
+      "id": 9,
+      "nome": "Daniel Augusto",
+      "risco": 3,
+      "chegada": "2026-11-28T20:12:12",
+      "situacao": "Concluído",
+      "medico_id": 1,
+      "inicio": "2026-11-28T20:13:11",
+      "fim": "2026-11-28T20:13:13",
+      "eventos": [
+        [
+          "2026-11-28T20:12:16",
+          "Triagem: Urgente (nível 3); chegada 2026-11-28T20:12:12"
+        ],
+        [
+          "2026-11-28T20:13:11",
+          "Chamado para o médico #1 (Dra. Ana Lima)"
+        ],
+        [
+          "2026-11-28T20:13:13",
+          "Consulta concluída pelo médico #1"
+        ]
+      ],
+      "med_ordem_ant": 10,
+      "med_atrib_ant": "2026-11-28T20:12:00"
+    },
+    {
+      "id": 10,
+      "nome": "Danilo Nascimento",
+      "risco": 2,
+      "chegada": "2026-11-28T21:12:39",
+      "situacao": "Concluído",
+      "medico_id": 3,
+      "inicio": "2026-11-28T20:13:02",
+      "fim": "2026-11-28T20:13:10",
+      "eventos": [
+        [
+          "2026-11-28T20:12:52",
+          "Triagem: Muito urgente (nível 2); chegada 2026-11-28T21:12:39"
+        ],
+        [
+          "2026-11-28T20:13:02",
+          "Chamado para o médico #3 (Dra. Carla Souza)"
+        ],
+        [
+          "2026-11-28T20:13:10",
+          "Consulta concluída pelo médico #3"
+        ]
+      ],
+      "med_ordem_ant": 9,
+      "med_atrib_ant": "2026-11-28T20:11:52"
+    },
+    {
+      "id": 11,
+      "nome": "asdasda",
+      "risco": 3,
+      "chegada": "2026-11-28T20:13:17",
+      "situacao": "Cancelado",
+      "medico_id": 2,
+      "inicio": "2026-11-28T20:13:23",
+      "fim": "2026-11-28T20:13:27",
+      "eventos": [
+        [
+          "2026-11-28T20:13:19",
+          "Triagem: Urgente (nível 3); chegada 2026-11-28T20:13:17"
+        ],
+        [
+          "2026-11-28T20:13:23",
+          "Chamado para o médico #2 (Dr. Bruno Reis)"
+        ],
+        [
+          "2026-11-28T20:13:27",
+          "Atendimento cancelado"
+        ]
+      ],
+      "med_ordem_ant": 11,
+      "med_atrib_ant": "2026-11-28T20:12:01"
+    },
+    {
+      "id": 12,
+      "nome": "asdasdas",
+      "risco": 3,
+      "chegada": "2026-11-28T20:13:34",
+      "situacao": "Concluído",
+      "medico_id": 4,
+      "inicio": "2026-11-28T20:17:58",
+      "fim": "2026-11-28T20:18:02",
+      "eventos": [
+        [
+          "2026-11-28T20:13:36",
+          "Triagem: Urgente (nível 3); chegada 2026-11-28T20:13:34"
+        ],
+        [
+          "2026-11-28T20:13:39",
+          "Chamado para o médico #3 (Dra. Carla Souza)"
+        ],
+        [
+          "2026-11-28T20:13:42",
+          "Chamada desfeita (médico #3); paciente voltou à fila"
+        ],
+        [
+          "2026-11-28T20:17:58",
+          "Chamado para o médico #4 (Dr. Diego Alves)"
+        ],
+        [
+          "2026-11-28T20:18:02",
+          "Consulta concluída pelo médico #4"
+        ]
+      ],
+      "med_ordem_ant": 0,
+      "med_atrib_ant": null
+    },
+    {
+      "id": 13,
+      "nome": "CAMILA",
+      "risco": 5,
+      "chegada": "2026-11-29T20:02:37",
+      "situacao": "Em atendimento",
+      "medico_id": 4,
+      "inicio": "2026-11-29T20:04:34",
+      "fim": null,
+      "eventos": [
+        [
+          "2026-11-29T20:02:42",
+          "Triagem: Não urgente (nível 5); chegada 2026-11-29T20:02:37"
+        ],
+        [
+          "2026-11-29T20:04:34",
+          "Chamado para o médico #4 (Dr. Diego Alves)"
+        ]
+      ],
+      "med_ordem_ant": 16,
+      "med_atrib_ant": "2026-11-28T20:17:58"
+    },
+    {
+      "id": 14,
+      "nome": "Rogerio",
+      "risco": 3,
+      "chegada": "2026-11-29T20:02:53",
+      "situacao": "Cancelado",
+      "medico_id": null,
+      "inicio": null,
+      "fim": null,
+      "eventos": [
+        [
+          "2026-11-29T20:02:53",
+          "Triagem: Urgente (nível 3); chegada 2026-11-29T20:02:53"
+        ],
+        [
+          "2026-11-29T20:03:20",
+          "Atendimento cancelado"
+        ]
+      ],
+      "med_ordem_ant": null,
+      "med_atrib_ant": null
+    }
+  ],
+  "medicos": [
+    {
+      "id": 1,
+      "nome": "Dra. Ana Lima",
+      "registro": "CRM-F 1001",
+      "situacao": "Disponível",
+      "concluidas": 4,
+      "ultima_ordem": 13,
+      "ultima_atribuicao": "2026-11-28T20:13:11",
+      "paciente_atual": null
+    },
+    {
+      "id": 2,
+      "nome": "Dr. Bruno Reis",
+      "registro": "CRM-F 1002",
+      "situacao": "Disponível",
+      "concluidas": 3,
+      "ultima_ordem": 14,
+      "ultima_atribuicao": "2026-11-28T20:13:23",
+      "paciente_atual": null
+    },
+    {
+      "id": 3,
+      "nome": "Dra. Carla Souza",
+      "registro": "CRM-F 1003",
+      "situacao": "Indisponível",
+      "concluidas": 3,
+      "ultima_ordem": 12,
+      "ultima_atribuicao": "2026-11-28T20:13:02",
+      "paciente_atual": null
+    },
+    {
+      "id": 4,
+      "nome": "Dr. Diego Alves",
+      "registro": "CRM-F 1004",
+      "situacao": "Em atendimento",
+      "concluidas": 1,
+      "ultima_ordem": 17,
+      "ultima_atribuicao": "2026-11-29T20:04:34",
+      "paciente_atual": 13
+    }
+  ],
+  "log": [
+    [
+      "2026-11-28T20:07:27",
+      "Médico #1 (Dra. Ana Lima) cadastrado"
+    ],
+    [
+      "2026-11-28T20:07:27",
+      "Médico #2 (Dr. Bruno Reis) cadastrado"
+    ],
+    [
+      "2026-11-28T20:07:27",
+      "Médico #3 (Dra. Carla Souza) cadastrado"
+    ],
+    [
+      "2026-11-28T20:07:27",
+      "Médico #4 (Dr. Diego Alves) cadastrado"
+    ],
+    [
+      "2026-11-28T20:07:27",
+      "Paciente #1 (Paciente Alfa) cadastrado — Urgente"
+    ],
+    [
+      "2026-11-28T20:07:27",
+      "Paciente #2 (Paciente Bravo) cadastrado — Emergência"
+    ],
+    [
+      "2026-11-28T20:07:27",
+      "Paciente #3 (Paciente Charlie) cadastrado — Urgente"
+    ],
+    [
+      "2026-11-28T20:07:27",
+      "Paciente #4 (Paciente Delta) cadastrado — Não urgente"
+    ],
+    [
+      "2026-11-28T20:07:27",
+      "Paciente #5 (Paciente Eco) cadastrado — Muito urgente"
+    ],
+    [
+      "2026-11-28T20:07:27",
+      "Paciente #6 (Paciente Foxtrot) cadastrado — Emergência"
+    ],
+    [
+      "2026-11-28T20:07:27",
+      "Paciente #7 (Paciente Golf) cadastrado — Urgente"
+    ],
+    [
+      "2026-11-28T20:07:27",
+      "Paciente #8 (Paciente Hotel) cadastrado — Pouco urgente"
+    ],
+    [
+      "2026-11-28T20:07:27",
+      "Dados de demonstração carregados"
+    ],
+    [
+      "2026-11-28T20:07:27",
+      "Chamada: paciente #6 -> médico #1"
+    ],
+    [
+      "2026-11-28T20:07:27",
+      "Chamada: paciente #2 -> médico #2"
+    ],
+    [
+      "2026-11-28T20:08:13",
+      "Chamada: paciente #5 -> médico #3"
+    ],
+    [
+      "2026-11-28T20:09:59",
+      "Chamada do paciente #6 desfeita"
+    ],
+    [
+      "2026-11-28T20:10:01",
+      "Chamada do paciente #2 desfeita"
+    ],
+    [
+      "2026-11-28T20:10:03",
+      "Chamada do paciente #5 desfeita"
+    ],
+    [
+      "2026-11-28T20:10:05",
+      "Chamada: paciente #6 -> médico #1"
+    ],
+    [
+      "2026-11-28T20:10:06",
+      "Chamada: paciente #2 -> médico #2"
+    ],
+    [
+      "2026-11-28T20:10:07",
+      "Chamada: paciente #5 -> médico #3"
+    ],
+    [
+      "2026-11-28T20:11:44",
+      "Consulta #6 concluída (médico #1: 1)"
+    ],
+    [
+      "2026-11-28T20:11:46",
+      "Consulta #2 concluída (médico #2: 1)"
+    ],
+    [
+      "2026-11-28T20:11:47",
+      "Consulta #5 concluída (médico #3: 1)"
+    ],
+    [
+      "2026-11-28T20:11:50",
+      "Chamada: paciente #3 -> médico #1"
+    ],
+    [
+      "2026-11-28T20:11:51",
+      "Chamada: paciente #7 -> médico #2"
+    ],
+    [
+      "2026-11-28T20:11:52",
+      "Chamada: paciente #1 -> médico #3"
+    ],
+    [
+      "2026-11-28T20:11:57",
+      "Consulta #3 concluída (médico #1: 2)"
+    ],
+    [
+      "2026-11-28T20:11:58",
+      "Consulta #7 concluída (médico #2: 2)"
+    ],
+    [
+      "2026-11-28T20:11:59",
+      "Consulta #1 concluída (médico #3: 2)"
+    ],
+    [
+      "2026-11-28T20:12:00",
+      "Chamada: paciente #8 -> médico #1"
+    ],
+    [
+      "2026-11-28T20:12:01",
+      "Chamada: paciente #4 -> médico #2"
+    ],
+    [
+      "2026-11-28T20:12:02",
+      "Consulta #4 concluída (médico #2: 3)"
+    ],
+    [
+      "2026-11-28T20:12:04",
+      "Consulta #8 concluída (médico #1: 3)"
+    ],
+    [
+      "2026-11-28T20:12:16",
+      "Paciente #9 (Daniel Augusto) cadastrado — Urgente"
+    ],
+    [
+      "2026-11-28T20:12:52",
+      "Paciente #10 (Danilo Nascimento) cadastrado — Muito urgente"
+    ],
+    [
+      "2026-11-28T20:13:02",
+      "Chamada: paciente #10 -> médico #3"
+    ],
+    [
+      "2026-11-28T20:13:10",
+      "Consulta #10 concluída (médico #3: 3)"
+    ],
+    [
+      "2026-11-28T20:13:11",
+      "Chamada: paciente #9 -> médico #1"
+    ],
+    [
+      "2026-11-28T20:13:13",
+      "Consulta #9 concluída (médico #1: 4)"
+    ],
+    [
+      "2026-11-28T20:13:19",
+      "Paciente #11 (asdasda) cadastrado — Urgente"
+    ],
+    [
+      "2026-11-28T20:13:23",
+      "Chamada: paciente #11 -> médico #2"
+    ],
+    [
+      "2026-11-28T20:13:27",
+      "Atendimento #11 cancelado"
+    ],
+    [
+      "2026-11-28T20:13:36",
+      "Paciente #12 (asdasdas) cadastrado — Urgente"
+    ],
+    [
+      "2026-11-28T20:13:39",
+      "Chamada: paciente #12 -> médico #3"
+    ],
+    [
+      "2026-11-28T20:13:42",
+      "Chamada do paciente #12 desfeita"
+    ],
+    [
+      "2026-11-28T20:14:14",
+      "Médico #1 agora Indisponível"
+    ],
+    [
+      "2026-11-28T20:14:16",
+      "Médico #2 agora Indisponível"
+    ],
+    [
+      "2026-11-28T20:14:18",
+      "Médico #3 agora Indisponível"
+    ],
+    [
+      "2026-11-28T20:14:18",
+      "Médico #1 agora Disponível"
+    ],
+    [
+      "2026-11-28T20:14:19",
+      "Médico #2 agora Disponível"
+    ],
+    [
+      "2026-11-28T20:14:20",
+      "Médico #3 agora Disponível"
+    ],
+    [
+      "2026-11-28T20:14:20",
+      "Médico #4 agora Disponível"
+    ],
+    [
+      "2026-11-28T20:17:58",
+      "Chamada: paciente #12 -> médico #4"
+    ],
+    [
+      "2026-11-28T20:18:02",
+      "Consulta #12 concluída (médico #4: 1)"
+    ],
+    [
+      "2026-11-29T20:02:42",
+      "Paciente #13 (CAMILA) cadastrado — Não urgente"
+    ],
+    [
+      "2026-11-29T20:02:53",
+      "Paciente #14 (Rogerio) cadastrado — Urgente"
+    ],
+    [
+      "2026-11-29T20:03:20",
+      "Atendimento #14 cancelado"
+    ],
+    [
+      "2026-11-29T20:04:34",
+      "Chamada: paciente #13 -> médico #4"
+    ],
+    [
+      "2026-11-29T20:05:10",
+      "Médico #3 agora Indisponível"
+    ]
+  ]
+}

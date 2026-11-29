@@ -1,0 +1,9 @@
+{% macro risco(p) -%}
+<span class="risco r{{ p.risco }}">{{ p.risco }} · {{ p.risco_nome }}</span>
+{%- endmacro %}
+
+{% macro situacao(s) -%}
+<span class="sit sit-{{ s|lower|replace(' ', '-')|replace('í','i')|replace('ú','u') }}">{{ s }}</span>
+{%- endmacro %}
+
+{% macro hora(t) -%}{{ t.replace('T', ' ') if t else '—' }}{%- endmacro %}

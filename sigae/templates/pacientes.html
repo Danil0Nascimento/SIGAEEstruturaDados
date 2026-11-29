@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% from "_macros.html" import risco, situacao, hora %}
+{% block titulo %}Pacientes{% endblock %}
+{% block conteudo %}
+<h1>Cadastro de pacientes e triagem</h1>
+
+<section class="form-box">
+  <h2>Novo atendimento</h2>
+  <form method="post" class="linha">
+    <label>Nome <input name="nome" required maxlength="120" placeholder="Nome fictício"></label>
+    <label>Classificação de risco
+      <select name="risco" required>
+        {% for n, nome in RISCOS.items() %}<option value="{{ n }}" {% if n == 3 %}selected{% endif %}>{{ n }} — {{ nome }}</option>{% endfor %}
+      </select></label>
+    <label>Horário de chegada <input type="datetime-local" name="chegada" step="1">
+      <small>vazio = agora</small></label>
+    <button class="btn ok">Registrar</button>
+  </form>
+  <p class="dica">O ID é gerado automaticamente. Informe um horário anterior para simular registro fora de ordem cronológica.</p>
+</section>
+
+<section>
+  <h2>Pacientes por ordem de chegada</h2>
+  <form method="get" class="filtro">
+    Situação:
+    <select name="situacao" onchange="this.form.submit()">
+      <option value="">Todas</option>
+      {% for s in ['Aguardando','Em atendimento','Concluído','Cancelado'] %}
+      <option {% if filtro == s %}selected{% endif %}>{{ s }}</option>{% endfor %}
+    </select>
+  </form>
+  <p class="dica">Percurso em-ordem da Árvore AVL indexada por (horário de chegada, ID).</p>
+  <table>
+    <tr><th>Chegada</th><th>ID</th><th>Nome</th><th>Risco</th><th>Situação</th><th>Reclassificar</th><th></th></tr>
+    {% for p in lista %}
+    <tr>
+      <td>{{ hora(p.chegada) }}</td>
+      <td><a href="{{ url_for('paciente', pid=p.id) }}">#{{ p.id }}</a></td>
+      <td>{{ p.nome }}</td><td>{{ risco(p) }}</td><td>{{ situacao(p.situacao) }}</td>
+      <td>
+        {% if p.situacao == 'Aguardando' %}
+        <form method="post" action="{{ url_for('reclassificar', pid=p.id) }}" class="inline">
+          <select name="risco">{% for n, nome in RISCOS.items() %}<option value="{{ n }}" {% if n == p.risco %}selected{% endif %}>{{ n }} — {{ nome }}</option>{% endfor %}</select>
+          <button class="btn">OK</button>
+        </form>
+        {% else %}—{% endif %}
+      </td>
+      <td>
+        {% if p.situacao in ('Aguardando', 'Em atendimento') %}
+        <form method="post" action="{{ url_for('cancelar', pid=p.id) }}" class="inline"
+              onsubmit="return confirm('Cancelar o atendimento #{{ p.id }} ({{ p.nome }})?')">
+          <button class="btn perigo">Cancelar</button></form>
+        {% endif %}
+      </td>
+    </tr>
+    {% else %}<tr><td colspan="7" class="vazio">Nenhum paciente.</td></tr>{% endfor %}
+  </table>
+</section>
+{% endblock %}

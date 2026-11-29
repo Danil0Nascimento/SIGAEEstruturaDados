@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% from "_macros.html" import situacao, hora %}
+{% block titulo %}Médicos{% endblock %}
+{% block conteudo %}
+<h1>Cadastro e gestão de médicos clínicos</h1>
+
+<section class="form-box">
+  <h2>Novo médico</h2>
+  <form method="post" class="linha">
+    <label>Nome <input name="nome" required maxlength="120" placeholder="Nome fictício"></label>
+    <label>Registro profissional (fictício) <input name="registro" required maxlength="40" placeholder="CRM-F 0000"></label>
+    <label>Situação inicial
+      <select name="situacao"><option>{{ DISPONIVEL }}</option><option>{{ INDISPONIVEL }}</option></select></label>
+    <button class="btn ok">Cadastrar</button>
+  </form>
+</section>
+
+<div class="grade2">
+<section>
+  <h2>Médicos cadastrados</h2>
+  <table>
+    <tr><th>ID</th><th>Nome</th><th>Registro</th><th>Situação</th><th>Concluídas</th><th>Última atribuição</th><th>Disponibilidade</th></tr>
+    {% for m in lista %}
+    <tr>
+      <td><a href="{{ url_for('medico', mid=m.id) }}">#{{ m.id }}</a></td>
+      <td>{{ m.nome }}</td><td>{{ m.registro }}</td><td>{{ situacao(m.situacao) }}</td>
+      <td>{{ m.concluidas }}</td>
+      <td>{% if m.ultima_ordem %}{{ hora(m.ultima_atribuicao) }} <small>(ordem {{ m.ultima_ordem }})</small>{% else %}nunca{% endif %}</td>
+      <td>
+        {% if m.situacao == DISPONIVEL %}
+          <form method="post" action="{{ url_for('disponibilidade', mid=m.id) }}" class="inline"
+                onsubmit="return confirm('Marcar {{ m.nome }} como indisponível?')">
+            <input type="hidden" name="situacao" value="{{ INDISPONIVEL }}"><button class="btn">Tornar indisponível</button></form>
+        {% elif m.situacao == INDISPONIVEL %}
+          <form method="post" action="{{ url_for('disponibilidade', mid=m.id) }}" class="inline">
+            <input type="hidden" name="situacao" value="{{ DISPONIVEL }}"><button class="btn ok">Tornar disponível</button></form>
+        {% else %}
+          <small>em consulta (#{{ m.paciente_atual }})</small>
+        {% endif %}
+      </td>
+    </tr>
+    {% else %}<tr><td colspan="7" class="vazio">Nenhum médico cadastrado.</td></tr>{% endfor %}
+  </table>
+</section>
+<section>
+  <h2>Ordem de escala (disponíveis)</h2>
+  <p class="dica">Heap de mínimo: menos consultas concluídas → há mais tempo sem receber paciente → menor ID.</p>
+  <table>
+    <tr><th>#</th><th>Médico</th><th>Concluídas</th><th>Última ordem</th></tr>
+    {% for m in ordem_carga %}
+    <tr><td>{{ loop.index }}º</td><td>#{{ m.id }} {{ m.nome }}</td><td>{{ m.concluidas }}</td><td>{{ m.ultima_ordem or 'nunca' }}</td></tr>
+    {% else %}<tr><td colspan="4" class="vazio">Nenhum médico disponível.</td></tr>{% endfor %}
+  </table>
+</section>
+</div>
+{% endblock %}
