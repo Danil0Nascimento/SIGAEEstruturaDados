@@ -1,5 +1,3 @@
-"""Camada WEB (Flask): só recebe formulários, chama o serviço e renderiza."""
-
 import os
 
 from flask import Flask, flash, redirect, render_template, request, url_for
@@ -31,14 +29,12 @@ def create_app(caminho_dados="dados/sigae.json"):
         return redirect(destino or url_for(padrao))
 
     def executar(funcao, msg_ok):
-        """Executa uma operação; erro de validação vira mensagem e nada é alterado."""
         try:
             resultado = funcao()
             flash(msg_ok(resultado) if callable(msg_ok) else msg_ok, "ok")
         except ErroValidacao as e:
             flash(str(e), "erro")
 
-    # ---------------------------------------------------------------- painel
     @app.get("/")
     def painel():
         with sistema.lock:
@@ -78,7 +74,6 @@ def create_app(caminho_dados="dados/sigae.json"):
         executar(lambda: sistema.cancelar(pid), f"Atendimento #{pid} cancelado.")
         return voltar()
 
-    # ------------------------------------------------------------- pacientes
     @app.route("/pacientes", methods=["GET", "POST"])
     def pacientes():
         if request.method == "POST":
@@ -119,7 +114,6 @@ def create_app(caminho_dados="dados/sigae.json"):
                  lambda p: f"Chegada do paciente #{p.id} corrigida para {p.chegada}.")
         return voltar("pacientes")
 
-    # --------------------------------------------------------------- médicos
     @app.route("/medicos", methods=["GET", "POST"])
     def medicos():
         if request.method == "POST":
@@ -150,7 +144,6 @@ def create_app(caminho_dados="dados/sigae.json"):
                  lambda m: f"{m.nome} agora está {m.situacao.lower()}.")
         return voltar("medicos")
 
-    # ------------------------------------------------------------- histórico
     @app.get("/historico")
     def historico():
         busca = request.args.get("id", "").strip()
@@ -168,7 +161,6 @@ def create_app(caminho_dados="dados/sigae.json"):
                                    concluidos=sistema.concluidos(),
                                    medicos=sistema.listar_medicos())
 
-    # ------------------------------------------------------------ estruturas
     @app.get("/estruturas")
     def estruturas():
         with sistema.lock:
@@ -181,7 +173,6 @@ def create_app(caminho_dados="dados/sigae.json"):
                 altura_negra=sistema.pacientes.valida(),
             )
 
-    # ------------------------------------------------------------ administração
     @app.post("/admin/demo")
     def demo():
         sistema.carregar_demonstracao()
@@ -195,3 +186,4 @@ def create_app(caminho_dados="dados/sigae.json"):
         return redirect(url_for("painel"))
 
     return app
+

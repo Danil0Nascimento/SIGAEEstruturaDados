@@ -1,14 +1,3 @@
-"""
-BST comum (Aula 2) — ALTERNATIVA DESCARTADA.
-
-Não é usada pelo sistema. Existe apenas para o "caso adverso" dos testes e do
-script scripts/caso_adverso.py: inserindo IDs sequenciais (1, 2, 3, ...) ela
-degenera em lista (altura n-1), enquanto a Rubro-Negra e a AVL ficam com
-altura logarítmica. Inserção e altura são iterativas para não estourar a
-pilha de recursão justamente no pior caso.
-"""
-
-
 class No:
     __slots__ = ("chave", "valor", "esquerda", "direita")
 
@@ -74,3 +63,4 @@ class ArvoreBinariaBusca:
                     prox.append(no.direita)
             nivel = prox
         return h
+

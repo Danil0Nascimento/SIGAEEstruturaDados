@@ -1,14 +1,3 @@
-"""
-Demonstração do CASO ADVERSO (seção 7 do enunciado).
-
-    python scripts/caso_adverso.py
-
-Mede altura, comparações de busca e tempo para BST comum (descartada),
-Rubro-Negra e AVL ao inserir IDs SEQUENCIAIS — exatamente como o SIGAE
-gera os identificadores — e também com IDs aleatórios para comparação.
-Também mede o heap indexado sob muitas reclassificações.
-"""
-
 import math
 import os
 import random
@@ -17,8 +6,8 @@ import time
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from sigae.estruturas import ArvoreAVL, ArvoreBinariaBusca, ArvoreRubroNegra  # noqa: E402
-from sigae.servico import SistemaSIGAE  # noqa: E402
+from sigae.estruturas import ArvoreAVL, ArvoreBinariaBusca, ArvoreRubroNegra
+from sigae.servico import SistemaSIGAE
 
 
 def medir(nome, arvore, chaves):
@@ -26,14 +15,13 @@ def medir(nome, arvore, chaves):
     for c in chaves:
         arvore.inserir(c, c)
     t_ins = time.perf_counter() - t0
-    # busca do ÚLTIMO id (o pior para a BST degenerada)
+
     passos, atual = 0, arvore.raiz
     alvo = chaves[-1]
     while atual is not None:
         passos += 1
         if alvo == atual.chave:
             break
-        # BST/AVL usam esquerda/direita; a RN (como na aula) usa esq/dir
         if hasattr(atual, "esquerda"):
             atual = atual.esquerda if alvo < atual.chave else atual.direita
         else:
@@ -87,3 +75,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

@@ -22,7 +22,7 @@
 
 {% block conteudo %}
 <h1>Estruturas de dados em uso</h1>
-<p class="dica">Estado atual, ao vivo, das estruturas implementadas pela equipe (sem dict/heapq/bibliotecas de árvore).</p>
+<p class="dica">Estado atual, ao vivo, das estruturas de dados implementadas pela equipe.</p>
 
 <section class="cards">
   <div class="card"><div class="num">{{ rn_pac|length }}</div><div>RN pacientes · altura {{ rn_pac.altura() }} · altura-negra {{ altura_negra }} · rotações {{ rn_pac.rotacoes }}</div></div>
@@ -34,13 +34,13 @@
 
 <section>
   <h2>Árvore Rubro-Negra — índice de atendimentos por ID</h2>
-  <p class="dica">IDs crescentes seriam o pior caso de uma BST comum (lista). Aqui a altura fica ≤ 2·log₂(n+1). Exibindo até 6 níveis.</p>
+  <p class="dica">IDs crescentes seriam o pior caso de uma árvore comum (ficaria em linha). Aqui a árvore se mantém balanceada e com altura reduzida. Exibindo até 6 níveis.</p>
   <div class="arvore">{% if desenho_rn %}<ul>{{ arvore(desenho_rn, 'rn') }}</ul>{% else %}<p class="vazio">vazia</p>{% endif %}</div>
 </section>
 
 <section>
-  <h2>Árvore AVL — ordem de chegada (chave = horário, ID)</h2>
-  <p class="dica">Cada nó mostra o ID, a hora de chegada e o fator de balanceamento (FB = alt(dir) − alt(esq)).</p>
+  <h2>Árvore AVL — ordem de chegada</h2>
+  <p class="dica">Cada nó mostra o ID do paciente, a hora de chegada e o fator de balanceamento (FB).</p>
   <div class="arvore">{% if desenho_avl %}<ul>{{ arvore(desenho_avl, 'avl') }}</ul>{% else %}<p class="vazio">vazia</p>{% endif %}</div>
 </section>
 

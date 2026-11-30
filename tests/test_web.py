@@ -1,5 +1,3 @@
-"""Testes da interface WEB (rotas Flask) com o cliente de teste."""
-
 import pytest
 
 from sigae.web import create_app
@@ -7,7 +5,7 @@ from sigae.web import create_app
 
 @pytest.fixture
 def cliente():
-    app = create_app(None)          # sem persistência em disco
+    app = create_app(None)
     app.config["TESTING"] = True
     return app.test_client(), app.config["SISTEMA"]
 
@@ -31,10 +29,10 @@ def test_fluxo_completo_pela_web(cliente):
     c.post("/pacientes", data={"nome": "Beltrano", "risco": "2", "chegada": "2026-03-10T09:00"})
 
     r = c.post("/chamar", follow_redirects=True)
-    assert "Beltrano" in r.get_data(as_text=True)        # risco 2 antes do 4
+    assert "Beltrano" in r.get_data(as_text=True)
     assert s.buscar_paciente(2).situacao == "Em atendimento"
 
-    r = c.post("/chamar", follow_redirects=True)          # sem médico livre
+    r = c.post("/chamar", follow_redirects=True)
     assert "Nenhum médico disponível" in r.get_data(as_text=True)
     assert s.buscar_paciente(1).situacao == "Aguardando"
 
@@ -58,6 +56,7 @@ def test_persistencia_entre_reinicios(tmp_path):
     arq = str(tmp_path / "sigae.json")
     app = create_app(arq)
     app.test_client().post("/pacientes", data={"nome": "Persistido", "risco": "2"})
-    app2 = create_app(arq)                       # "reinicia" o servidor
+    app2 = create_app(arq)
     p = app2.config["SISTEMA"].buscar_paciente(1)
     assert p is not None and p.nome == "Persistido"
+

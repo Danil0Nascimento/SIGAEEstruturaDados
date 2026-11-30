@@ -1,34 +1,9 @@
-"""
-Heap Binário de Mínimo INDEXADO (implementação própria, sem heapq).
-
-Uso no SIGAE (duas instâncias):
-  1) FILA DE PRIORIDADE DOS PACIENTES
-       chave = (risco, horario_chegada, id)
-       -> menor risco numérico (1 = Emergência) sai primeiro;
-          empate: menor horário de chegada; depois menor ID.
-  2) DISTRIBUIÇÃO DE MÉDICOS (somente os DISPONÍVEIS ficam no heap)
-       chave = (consultas_concluidas, ordem_da_ultima_atribuicao, id)
-       -> menor carga; empate: há mais tempo sem receber paciente
-          (ordem 0 = nunca recebeu); depois menor ID.
-
-"Indexado" significa que cada item guarda sua posição no vetor do heap
-(atributo `pos_heap`). Com isso conseguimos, em O(log n):
-    - remover um item qualquer (cancelamento, médico ficou indisponível);
-    - atualizar a chave de um item (reclassificação de risco).
-Sem o índice, achar o item exigiria busca linear O(n).
-
-Representação: vetor (lista Python) onde o filho esquerdo de i é 2i+1,
-o direito 2i+2 e o pai (i-1)//2. A lista é só o "array" de armazenamento;
-toda a lógica de heap (subir/descer) é nossa.
-"""
-
-
 class HeapMinIndexado:
     def __init__(self, chave, nome="heap"):
         self._v = []
-        self._chave = chave        # função item -> tupla comparável
+        self._chave = chave
         self.nome = nome
-        self.trocas = 0            # contador didático
+        self.trocas = 0
 
     def __len__(self):
         return len(self._v)
@@ -40,7 +15,6 @@ class HeapMinIndexado:
         p = getattr(item, "pos_heap", None)
         return p is not None and p < len(self._v) and self._v[p] is item
 
-    # ---------------------------------------------------------- internos
     def _menor(self, i, j):
         return self._chave(self._v[i]) < self._chave(self._v[j])
 
@@ -75,9 +49,7 @@ class HeapMinIndexado:
             self._troca(i, menor)
             i = menor
 
-    # ---------------------------------------------------------- operações
     def inserir(self, item):
-        """O(log n)"""
         if self.contem(item):
             raise ValueError("item já está no heap (evita duplicação)")
         item.pos_heap = len(self._v)
@@ -85,11 +57,9 @@ class HeapMinIndexado:
         self._subir(item.pos_heap)
 
     def minimo(self):
-        """O(1) - consulta sem remover"""
         return self._v[0] if self._v else None
 
     def extrair_min(self):
-        """O(log n)"""
         if not self._v:
             return None
         topo = self._v[0]
@@ -97,7 +67,6 @@ class HeapMinIndexado:
         return topo
 
     def remover(self, item):
-        """Remove item arbitrário em O(log n) graças ao índice pos_heap."""
         if not self.contem(item):
             raise ValueError("item não está no heap")
         self._remover_posicao(item.pos_heap)
@@ -110,21 +79,14 @@ class HeapMinIndexado:
         self._v.pop()
         item.pos_heap = None
         if i < len(self._v):
-            # o elemento que veio do fim pode precisar subir OU descer
             self._descer(self._subir(i))
 
     def atualizar(self, item):
-        """Reposiciona o item após mudança de chave. O(log n)."""
         if not self.contem(item):
             raise ValueError("item não está no heap")
         self._descer(self._subir(item.pos_heap))
 
-    # --------------------------------------------------------- consultas
     def ordenados(self):
-        """
-        Lista os itens na ordem em que SERIAM extraídos, sem alterar o heap.
-        Faz um heapsort numa CÓPIA do vetor de chaves: O(n log n).
-        """
         copia = [(self._chave(x), x) for x in self._v]
         resultado = []
         while copia:
@@ -146,7 +108,6 @@ class HeapMinIndexado:
         return resultado
 
     def vetor(self):
-        """Visão crua do vetor (para a página de estruturas)."""
         return list(self._v)
 
     def valida(self):
@@ -156,3 +117,4 @@ class HeapMinIndexado:
                 if f < len(self._v):
                     assert not self._menor(f, i), f"{self.nome}: propriedade de heap violada"
         return True
+

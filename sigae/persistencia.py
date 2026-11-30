@@ -1,12 +1,3 @@
-"""
-Persistência simples em JSON (evita perda de dados ao reiniciar o servidor).
-
-Somente os REGISTROS são salvos; as estruturas (RN, AVL, heaps) são
-reconstruídas na carga por inserções — assim o arquivo nunca guarda ponteiros
-e não há como um índice salvo ficar inconsistente com os registros.
-A gravação é atômica: escreve num .tmp e troca com os.replace().
-"""
-
 import json
 import os
 
@@ -30,3 +21,4 @@ class ArmazenamentoJSON:
         with open(tmp, "w", encoding="utf-8") as f:
             json.dump(sistema.para_dict(), f, ensure_ascii=False, indent=2)
         os.replace(tmp, self.caminho)
+

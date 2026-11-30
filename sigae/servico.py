@@ -1,20 +1,3 @@
-"""
-Regras de negócio do SIGAE.
-
-Estruturas usadas (ver RELATORIO.md para a justificativa completa):
-
-  pacientes      ArvoreRubroNegra  ID -> Paciente          (busca por ID)
-  medicos        ArvoreRubroNegra  ID -> Medico            (busca por ID)
-  chegada        ArvoreAVL         (chegada, ID) -> Paciente (ordem cronológica)
-  fila           HeapMinIndexado   (risco, chegada, ID)    (próximo paciente)
-  med_disp       HeapMinIndexado   (concluidas, ordem_ult, ID) (médico elegível)
-
-Consistência: TODA mudança de estado passa por métodos desta classe, que
-atualizam os índices juntos. Um paciente está na `fila` se, e somente se, sua
-situação é "Aguardando"; um médico está em `med_disp` se, e somente se, sua
-situação é "Disponível". O método `verificar_consistencia()` checa isso.
-"""
-
 import threading
 from datetime import datetime
 
@@ -40,7 +23,7 @@ SITUACOES_MEDICO = (DISPONIVEL, EM_ATENDIMENTO, INDISPONIVEL)
 
 
 class ErroValidacao(Exception):
-    """Erro de regra de negócio: a operação NÃO altera nenhum dado."""
+    pass
 
 
 def agora():
@@ -48,7 +31,6 @@ def agora():
 
 
 def normalizar_horario(texto):
-    """Aceita 'YYYY-MM-DDTHH:MM[:SS]' (ou com espaço) e devolve ISO com segundos."""
     if texto is None or str(texto).strip() == "":
         return agora()
     try:
@@ -59,7 +41,6 @@ def normalizar_horario(texto):
 
 
 class Paciente:
-    """Um atendimento (cada chegada gera um ID único)."""
 
     def __init__(self, id_, nome, risco, chegada):
         self.id = id_
@@ -70,9 +51,8 @@ class Paciente:
         self.medico_id = None
         self.inicio = None
         self.fim = None
-        self.eventos = []          # trilha de auditoria (texto)
-        self.pos_heap = None       # índice no heap da fila
-        # guardados na chamada para permitir DESFAZER sem perder o histórico do médico
+        self.eventos = []
+        self.pos_heap = None
         self._med_ordem_ant = None
         self._med_atrib_ant = None
 
@@ -103,8 +83,8 @@ class Medico:
         self.registro = registro
         self.situacao = DISPONIVEL
         self.concluidas = 0
-        self.ultima_ordem = 0          # 0 = nunca recebeu paciente
-        self.ultima_atribuicao = None  # horário da última atribuição
+        self.ultima_ordem = 0
+        self.ultima_atribuicao = None
         self.paciente_atual = None
         self.pos_heap = None
 
@@ -124,7 +104,7 @@ class Medico:
 class SistemaSIGAE:
     def __init__(self, ao_alterar=None):
         self.lock = threading.RLock()
-        self._ao_alterar = ao_alterar   # callback de persistência
+        self._ao_alterar = ao_alterar
         self._iniciar_estruturas()
 
     def _iniciar_estruturas(self):
@@ -135,8 +115,8 @@ class SistemaSIGAE:
         self.med_disp = HeapMinIndexado(Medico.chave_carga, "médicos disponíveis")
         self.prox_id_paciente = 1
         self.prox_id_medico = 1
-        self.ordem_atribuicao = 0       # relógio lógico das atribuições
-        self.log = []                   # log geral de operações
+        self.ordem_atribuicao = 0
+        self.log = []
 
     def _registrar(self, texto):
         self.log.append((agora(), texto))
@@ -147,7 +127,6 @@ class SistemaSIGAE:
         if self._ao_alterar is not None:
             self._ao_alterar(self)
 
-    # ============================================================ PACIENTES
     def cadastrar_paciente(self, nome, risco, chegada=None):
         with self.lock:
             nome = (nome or "").strip()
@@ -159,9 +138,9 @@ class SistemaSIGAE:
             p = Paciente(self.prox_id_paciente, nome, risco, chegada)
             self.prox_id_paciente += 1
             p.evento(f"Triagem: {RISCOS[risco]} (nível {risco}); chegada {chegada}")
-            self.pacientes.inserir(p.id, p)            # RN  O(log n)
-            self.chegada.inserir((p.chegada, p.id), p)  # AVL O(log n)
-            self.fila.inserir(p)                         # Heap O(log n)
+            self.pacientes.inserir(p.id, p)
+            self.chegada.inserir((p.chegada, p.id), p)
+            self.fila.inserir(p)
             self._registrar(f"Paciente #{p.id} ({nome}) cadastrado — {RISCOS[risco]}")
             self._salvar()
             return p
@@ -189,7 +168,6 @@ class SistemaSIGAE:
         return p
 
     def reclassificar(self, id_, novo_risco):
-        """Atualiza a chave no heap (O(log n)); NÃO cria novo registro."""
         with self.lock:
             p = self._paciente_ou_erro(id_)
             novo_risco = self._validar_risco(novo_risco)
@@ -207,7 +185,6 @@ class SistemaSIGAE:
             return p
 
     def corrigir_chegada(self, id_, nova_chegada):
-        """Remove e reinsere na AVL e reposiciona no heap."""
         with self.lock:
             p = self._paciente_ou_erro(id_)
             if p.situacao != AGUARDANDO:
@@ -216,7 +193,7 @@ class SistemaSIGAE:
             if nova == p.chegada:
                 raise ErroValidacao("O horário informado é igual ao atual.")
             antigo = p.chegada
-            self.chegada.remover((p.chegada, p.id))   # AVL remoção O(log n)
+            self.chegada.remover((p.chegada, p.id))
             p.chegada = nova
             self.chegada.inserir((p.chegada, p.id), p)
             self.fila.atualizar(p)
@@ -229,10 +206,9 @@ class SistemaSIGAE:
         with self.lock:
             p = self._paciente_ou_erro(id_)
             if p.situacao == AGUARDANDO:
-                self.fila.remover(p)                  # O(log n) via índice
+                self.fila.remover(p)
             elif p.situacao == EM_ATENDIMENTO:
                 m = self.medicos.buscar(p.medico_id)
-                # Cancelamento antes da conclusão NÃO conta como atendimento.
                 self._liberar_medico(m)
                 p.fim = agora()
             else:
@@ -243,7 +219,6 @@ class SistemaSIGAE:
             self._salvar()
             return p
 
-    # ============================================================== MÉDICOS
     def cadastrar_medico(self, nome, registro, situacao=DISPONIVEL):
         with self.lock:
             nome = (nome or "").strip()
@@ -301,12 +276,7 @@ class SistemaSIGAE:
         m.paciente_atual = None
         self.med_disp.inserir(m)
 
-    # =========================================================== ATENDIMENTO
     def chamar_proximo(self):
-        """
-        Retira o paciente prioritário e o médico elegível de menor carga.
-        Se faltar paciente ou médico, NADA é removido.
-        """
         with self.lock:
             if self.fila.vazio():
                 raise ErroValidacao("Não há pacientes aguardando.")
@@ -340,7 +310,6 @@ class SistemaSIGAE:
         return p, self.medicos.buscar(p.medico_id)
 
     def concluir(self, paciente_id):
-        """Só aqui o contador do médico é incrementado."""
         with self.lock:
             p, m = self._atendimento_ativo(paciente_id)
             p.situacao = CONCLUIDO
@@ -353,11 +322,6 @@ class SistemaSIGAE:
             return p, m
 
     def desfazer_chamada(self, paciente_id):
-        """
-        Desfaz a chamada: paciente volta à fila com a MESMA chave
-        (risco, chegada, ID) e o médico volta ao estado anterior à atribuição.
-        Não conta como atendimento.
-        """
         with self.lock:
             p, m = self._atendimento_ativo(paciente_id)
             m.ultima_ordem = p._med_ordem_ant or 0
@@ -373,7 +337,6 @@ class SistemaSIGAE:
             self._salvar()
             return p, m
 
-    # ============================================================ CONSULTAS
     def listar_por_chegada(self):
         return list(self.chegada.em_ordem())
 
@@ -402,9 +365,7 @@ class SistemaSIGAE:
         return {"pacientes": totais, "medicos": meds,
                 "total_pacientes": len(self.pacientes), "total_medicos": len(self.medicos)}
 
-    # ========================================================= CONSISTÊNCIA
     def verificar_consistencia(self):
-        """Valida estruturas e o vínculo entre índices e estados."""
         self.pacientes.valida()
         self.medicos.valida()
         self.chegada.valida()
@@ -432,7 +393,6 @@ class SistemaSIGAE:
                 assert m.paciente_atual is None
         return True
 
-    # ========================================================== PERSISTÊNCIA
     def para_dict(self):
         return {
             "versao": 1,
@@ -445,7 +405,6 @@ class SistemaSIGAE:
         }
 
     def carregar_dict(self, dados):
-        """Reconstrói TODAS as estruturas a partir dos registros salvos."""
         with self.lock:
             self._iniciar_estruturas()
             self.prox_id_paciente = dados.get("prox_id_paciente", 1)
@@ -484,7 +443,6 @@ class SistemaSIGAE:
             self._salvar()
 
     def carregar_demonstracao(self):
-        """Dados FICTÍCIOS para apresentação, com chegadas fora de ordem."""
         with self.lock:
             self._iniciar_estruturas()
             salvar, self._ao_alterar = self._ao_alterar, None
@@ -505,3 +463,4 @@ class SistemaSIGAE:
                 self._ao_alterar = salvar
             self._registrar("Dados de demonstração carregados")
             self._salvar()
+

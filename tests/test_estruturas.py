@@ -1,5 +1,3 @@
-"""Testes unitários das estruturas implementadas pela equipe."""
-
 import random
 
 import pytest
@@ -14,7 +12,6 @@ class Item:
         self.pos_heap = None
 
 
-# ------------------------------------------------------------- Rubro-Negra
 def test_rn_insercao_busca_e_propriedades():
     rn = ArvoreRubroNegra()
     chaves = random.Random(1).sample(range(10_000), 2_000)
@@ -37,19 +34,16 @@ def test_rn_chave_repetida_nao_duplica():
 
 
 def test_rn_casos_da_aula():
-    # 10, 20, 30 -> caso 3 (linha reta) com rotação à esquerda
     rn = ArvoreRubroNegra()
     for c in (10, 20, 30):
         rn.inserir(c, c)
     assert rn.raiz.chave == 20 and rn.raiz.cor == "NEGRO"
     assert rn.raiz.esq.cor == "RUBRO" and rn.raiz.dir.cor == "RUBRO"
-    # inserir 15 -> tio rubro: caso 1 (recoloração)
     rn.inserir(15, 15)
     assert rn.raiz.esq.cor == "NEGRO" and rn.raiz.dir.cor == "NEGRO"
     rn.valida()
 
 
-# --------------------------------------------------------------------- AVL
 def test_avl_rotacoes_ll_rr_lr_rl():
     for seq, raiz in [((30, 20, 10), 20), ((10, 20, 30), 20),
                       ((30, 10, 20), 20), ((10, 30, 20), 20)]:
@@ -80,12 +74,11 @@ def test_avl_insercao_remocao_aleatoria():
 def test_avl_chave_composta_ordem_cronologica():
     a = ArvoreAVL()
     a.inserir(("2026-01-01T08:30:00", 1), "p1")
-    a.inserir(("2026-01-01T08:00:00", 2), "p2")   # chegou antes, cadastrado depois
-    a.inserir(("2026-01-01T08:00:00", 3), "p3")   # mesmo horário: desempata por ID
+    a.inserir(("2026-01-01T08:00:00", 2), "p2")
+    a.inserir(("2026-01-01T08:00:00", 3), "p3")
     assert list(a.em_ordem()) == ["p2", "p3", "p1"]
 
 
-# -------------------------------------------------------------------- Heap
 def test_heap_extrai_em_ordem():
     h = HeapMinIndexado(lambda x: x.k)
     itens = [Item(k) for k in random.Random(3).sample(range(1000), 300)]
@@ -105,7 +98,7 @@ def test_heap_remocao_e_atualizacao_arbitrarias():
     for it in itens:
         h.inserir(it)
     vivos = list(itens)
-    for _ in range(2_000):            # muitas atualizações (caso adverso)
+    for _ in range(2_000):
         it = rnd.choice(vivos)
         it.k = rnd.randint(0, 100)
         h.atualizar(it)
@@ -125,9 +118,9 @@ def test_heap_nao_aceita_duplicado():
         h.inserir(it)
 
 
-# --------------------------------------------------------- BST (descartada)
 def test_bst_degenera_com_chaves_ordenadas():
     b = ArvoreBinariaBusca()
     for i in range(1, 501):
         b.inserir(i, i)
-    assert b.altura() == 499          # virou lista encadeada
+    assert b.altura() == 499
+

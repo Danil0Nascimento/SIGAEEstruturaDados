@@ -1,8 +1,8 @@
 {
   "versao": 1,
-  "prox_id_paciente": 15,
-  "prox_id_medico": 5,
-  "ordem_atribuicao": 17,
+  "prox_id_paciente": 17,
+  "prox_id_medico": 6,
+  "ordem_atribuicao": 19,
   "pacientes": [
     {
       "id": 1,
@@ -353,10 +353,10 @@
       "nome": "CAMILA",
       "risco": 5,
       "chegada": "2026-11-29T20:02:37",
-      "situacao": "Em atendimento",
+      "situacao": "Concluído",
       "medico_id": 4,
       "inicio": "2026-11-29T20:04:34",
-      "fim": null,
+      "fim": "2026-11-29T21:15:49",
       "eventos": [
         [
           "2026-11-29T20:02:42",
@@ -365,6 +365,10 @@
         [
           "2026-11-29T20:04:34",
           "Chamado para o médico #4 (Dr. Diego Alves)"
+        ],
+        [
+          "2026-11-29T21:15:49",
+          "Consulta concluída pelo médico #4"
         ]
       ],
       "med_ordem_ant": 16,
@@ -390,6 +394,58 @@
         ]
       ],
       "med_ordem_ant": null,
+      "med_atrib_ant": null
+    },
+    {
+      "id": 15,
+      "nome": "a",
+      "risco": 3,
+      "chegada": "2026-11-29T20:48:59",
+      "situacao": "Concluído",
+      "medico_id": 4,
+      "inicio": "2026-11-29T21:15:54",
+      "fim": "2026-11-29T21:15:58",
+      "eventos": [
+        [
+          "2026-11-29T20:48:59",
+          "Triagem: Urgente (nível 3); chegada 2026-11-29T20:48:59"
+        ],
+        [
+          "2026-11-29T21:15:54",
+          "Chamado para o médico #4 (Dr. Diego Alves)"
+        ],
+        [
+          "2026-11-29T21:15:58",
+          "Consulta concluída pelo médico #4"
+        ]
+      ],
+      "med_ordem_ant": 17,
+      "med_atrib_ant": "2026-11-29T20:04:34"
+    },
+    {
+      "id": 16,
+      "nome": "Antony",
+      "risco": 3,
+      "chegada": "2026-11-30T15:43:09",
+      "situacao": "Concluído",
+      "medico_id": 5,
+      "inicio": "2026-11-30T15:43:13",
+      "fim": "2026-11-30T15:43:20",
+      "eventos": [
+        [
+          "2026-11-30T15:43:09",
+          "Triagem: Urgente (nível 3); chegada 2026-11-30T15:43:09"
+        ],
+        [
+          "2026-11-30T15:43:13",
+          "Chamado para o médico #5 (Danilo Nascimento)"
+        ],
+        [
+          "2026-11-30T15:43:20",
+          "Consulta concluída pelo médico #5"
+        ]
+      ],
+      "med_ordem_ant": 0,
       "med_atrib_ant": null
     }
   ],
@@ -418,7 +474,7 @@
       "id": 3,
       "nome": "Dra. Carla Souza",
       "registro": "CRM-F 1003",
-      "situacao": "Indisponível",
+      "situacao": "Disponível",
       "concluidas": 3,
       "ultima_ordem": 12,
       "ultima_atribuicao": "2026-11-28T20:13:02",
@@ -428,11 +484,21 @@
       "id": 4,
       "nome": "Dr. Diego Alves",
       "registro": "CRM-F 1004",
-      "situacao": "Em atendimento",
+      "situacao": "Disponível",
+      "concluidas": 3,
+      "ultima_ordem": 18,
+      "ultima_atribuicao": "2026-11-29T21:15:54",
+      "paciente_atual": null
+    },
+    {
+      "id": 5,
+      "nome": "Danilo Nascimento",
+      "registro": "1234",
+      "situacao": "Disponível",
       "concluidas": 1,
-      "ultima_ordem": 17,
-      "ultima_atribuicao": "2026-11-29T20:04:34",
-      "paciente_atual": 13
+      "ultima_ordem": 19,
+      "ultima_atribuicao": "2026-11-30T15:43:13",
+      "paciente_atual": null
     }
   ],
   "log": [
@@ -679,6 +745,42 @@
     [
       "2026-11-29T20:05:10",
       "Médico #3 agora Indisponível"
+    ],
+    [
+      "2026-11-29T20:48:59",
+      "Paciente #15 (a) cadastrado — Urgente"
+    ],
+    [
+      "2026-11-29T21:15:49",
+      "Consulta #13 concluída (médico #4: 2)"
+    ],
+    [
+      "2026-11-29T21:15:54",
+      "Chamada: paciente #15 -> médico #4"
+    ],
+    [
+      "2026-11-29T21:15:58",
+      "Consulta #15 concluída (médico #4: 3)"
+    ],
+    [
+      "2026-11-30T15:42:51",
+      "Médico #5 (Danilo Nascimento) cadastrado"
+    ],
+    [
+      "2026-11-30T15:42:59",
+      "Médico #3 agora Disponível"
+    ],
+    [
+      "2026-11-30T15:43:09",
+      "Paciente #16 (Antony) cadastrado — Urgente"
+    ],
+    [
+      "2026-11-30T15:43:13",
+      "Chamada: paciente #16 -> médico #5"
+    ],
+    [
+      "2026-11-30T15:43:20",
+      "Consulta #16 concluída (médico #5: 1)"
     ]
   ]
 }
