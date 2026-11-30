@@ -1,11 +1,3 @@
-"""
-Ponto de entrada do SIGAE WEB.
-
-    python app.py            -> http://127.0.0.1:5000
-    python app.py --porta 8080
-    python app.py --rede     -> aceita acesso de outros computadores da rede
-"""
-
 import argparse
 import os
 
@@ -31,3 +23,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
